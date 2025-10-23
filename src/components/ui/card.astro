@@ -1,0 +1,38 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  title?: string;
+  body?: string;
+  colSpan?: string;
+  rowSpan?: string;
+  href?: string;
+  colorText?: string;
+  height?: string;
+  width?: string;
+}
+
+const { title, body, colSpan, rowSpan, href, colorText, height } = Astro.props;
+---
+
+<div class={`card flex flex-col h-max sm:h-auto group overflow-hidden transform-y-[-40%] bg-darkslate-500 shadow-lg rounded-lg p-6 border border-dashed border-darkslate-100 align-start flex-none 
+  ${height || "h-full"} justify-start relative transform perspective-1200 w-full transition duration-75 ease-in-out col-span-1 ${colSpan || "md:col-span-2"} ${rowSpan || ""}`}>
+  {
+    href ? (
+      <a class={`h-full w-full ${colorText || ""}`} href={href}>
+        <Icon class="h-6 float-right group-hover:text-indigo-500 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform ease-in-out duration-100 z-20" name="ri:arrow-right-up-line" />
+        <Fragment>
+          <h2 class="text-xl font-bold m-0 z-20">{title}</h2>
+          <p class="m-0 font-light text-base flex flex-col">{body}</p>
+          <slot />
+        </Fragment>
+      </a>
+    ) : (
+      <Fragment>
+        <h2 class="text-xl font-bold m-0 z-20">{title}</h2>
+        <p class="m-0 font-light text-base flex flex-col">{body}</p>
+        <slot />
+      </Fragment>
+    )
+  }
+</div>
